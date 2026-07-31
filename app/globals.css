@@ -54,6 +54,19 @@ body {
   background: var(--color-background-body);
 }
 
+/* Available to assistive technology, absent from the visual composition. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------- Layout grammar ---------- */
 
 .container {
@@ -1012,10 +1025,19 @@ main h3 {
  */
 
 /*
- * Print never runs animations, so `animation-fill-mode: both` would freeze
- * every entrance at its `from` state and print a page with an invisible
- * headline and blank price cards. Neutralised explicitly.
+ * Safety net for every entrance. `animation-fill-mode: both` pins an element at
+ * its `from` keyframe whenever the animation cannot run — a hidden document
+ * suspends them, and print never runs them at all — which for these entrances
+ * means invisible text and blank price cards. Once the sequence has had time to
+ * finish (or when printing), the declaration is dropped and each element falls
+ * back to its natural, visible styles. See RungReveal for the timers.
  */
+.motion-settled .headline-line,
+.motion-settled .hero-rise,
+.rungs.climb-settled .rung {
+  animation: none;
+}
+
 @media print {
   .headline-line,
   .hero-rise,

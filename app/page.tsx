@@ -423,6 +423,12 @@ export default function Home() {
 
             <div className="compare-wrap" style={{marginTop: 40}}>
               <table className="compare">
+                {/* The column headers are hidden below 640px, so the caption is
+                    what tells a screen-reader user what is being compared. */}
+                <caption className="visually-hidden">
+                  Comparação entre a consulta avulsa e os planos de
+                  acompanhamento de 3, 6 e 12 meses
+                </caption>
                 <thead>
                   <tr>
                     <th scope="col">
@@ -654,24 +660,28 @@ export default function Home() {
         </Section>
       </main>
 
-      <Section variant="transparent" padding={0}>
-        <HStack
-          className="container"
-          justify="between"
-          vAlign="center"
-          wrap="wrap"
-          gap={3}
-          paddingBlock={5}
-          style={{borderTop: '1px solid var(--color-border)'}}
-        >
-          <Text type="supporting" color="secondary">
-            © {new Date().getFullYear()} Nutricionista {NUTRITIONIST}
-          </Text>
-          <Text type="supporting" color="secondary">
-            [CRN 0000] · Botafogo e Tijuca · Rio de Janeiro
-          </Text>
-        </HStack>
-      </Section>
+      {/* A real landmark: Astryx's Section renders a div, which left the page
+          without a contentinfo region. */}
+      <footer>
+        <Section variant="transparent" padding={0}>
+          <HStack
+            className="container"
+            justify="between"
+            vAlign="center"
+            wrap="wrap"
+            gap={3}
+            paddingBlock={5}
+            style={{borderTop: '1px solid var(--color-border)'}}
+          >
+            <Text type="supporting" color="secondary">
+              © {new Date().getFullYear()} Nutricionista {NUTRITIONIST}
+            </Text>
+            <Text type="supporting" color="secondary">
+              [CRN 0000] · Botafogo e Tijuca · Rio de Janeiro
+            </Text>
+          </HStack>
+        </Section>
+      </footer>
     </>
   );
 }

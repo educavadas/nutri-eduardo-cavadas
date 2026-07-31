@@ -392,11 +392,6 @@
         "body": "In a sequence, hold travel distance nearly constant and let the delays space the arrivals. Escalating distance sharply reads as a gimmick; near-constant travel with widening arrivals reads as composition."
       },
       {
-        "name": "The Readable Failure Rule",
-        "section": "elevation",
-        "body": "No element may depend on script to become visible. The ladder animation is declared only by a class the observer adds, so with script off nothing is declared and the rungs sit fully visible; when the class exists, the observer firing has already proved the document is visible and animating, so those keyframes may safely fade. What is banned is a default hidden state something must actively undo. @media print neutralises every entrance, since print never animates."
-      },
-      {
         "name": "The Prose Bound Rule",
         "section": "layout",
         "body": "Any run of continuous prose and every section heading is capped at the 720px measure. `.prose-bound > *` caps children only — applied to a leaf element it silently matches nothing, which is how three headings ended up rendering at the full 1032px container."
@@ -420,6 +415,11 @@
         "name": "The No-Hidden-Value Rule",
         "section": "layout",
         "body": "No table may hide its values behind a horizontal scroll on the primary device. Below 640px the comparison reflows to stacked rows with each value labelled inline; at 375 the 480px minimum had pushed the entire winning column off-screen."
+      },
+      {
+        "name": "The Readable Failure Rule",
+        "section": "elevation",
+        "body": "No element may depend on script to become visible, and no entrance may strand its content when the animation does not run. animation-fill-mode: both pins an element at its from keyframe whenever animations are suspended — observed stranding the plan ladder prices at opacity 0. Every fading entrance therefore carries a settle timer: once the sequence has had time to finish, the animation declaration is dropped and the element falls back to its natural visible styles. Load-time entrances settle relative to load; the ladder settles relative to its trigger. @media print neutralises every entrance for the same reason."
       }
     ],
     "dos": [
@@ -443,7 +443,8 @@
       "Don't use a zero-offset colored glow as depth; shadows carry offset and blur, and the only ring is keyboard focus.",
       "Don't introduce a third accent hue. Two exist and both budgets are already spent.",
       "Don't use the control easing (--ntl-ease) on an entrance, and don't let an element depend on script to become visible.",
-      "Don't let decorative media precede the headline on a phone, and don't apply .prose-bound to a leaf element expecting it to cap that element."
+      "Don't let decorative media precede the headline on a phone, and don't apply .prose-bound to a leaf element expecting it to cap that element.",
+      "Don't ship a fading entrance without a settle timer; a suspended animation would leave the content invisible."
     ]
   }
 }
