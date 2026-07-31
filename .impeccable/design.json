@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-30T02:25:24.204Z",
+  "title": "Design System: Nutricionista Eduardo Cavadas — Método ASCENSO",
+  "extensions": {
+    "colorMeta": {
+      "summit-amber": {
+        "role": "primary",
+        "displayName": "Summit Amber",
+        "canonical": "oklch(76.5% 0.132 63.4)",
+        "tonalRamp": [
+          "#1A1207",
+          "#4A2F0C",
+          "#7A4F14",
+          "#A86F1D",
+          "#D18F2E",
+          "#F4A24C",
+          "#F8BE80",
+          "#FCE0BE"
+        ]
+      },
+      "on-amber": {
+        "role": "primary",
+        "displayName": "On Amber",
+        "canonical": "oklch(19.4% 0.031 63.4)",
+        "tonalRamp": [
+          "#1A1207",
+          "#4A2F0C",
+          "#7A4F14",
+          "#A86F1D",
+          "#D18F2E",
+          "#F4A24C",
+          "#F8BE80",
+          "#FCE0BE"
+        ]
+      },
+      "wa-green": {
+        "role": "secondary",
+        "displayName": "WhatsApp Green",
+        "canonical": "oklch(78.1% 0.187 149.6)",
+        "tonalRamp": [
+          "#061A0C",
+          "#0C3A1C",
+          "#125A2C",
+          "#18813F",
+          "#1EA851",
+          "#25D366",
+          "#3EE07C",
+          "#A8F2C4"
+        ]
+      },
+      "wa-green-lit": {
+        "role": "secondary",
+        "displayName": "WhatsApp Green Lit",
+        "canonical": "oklch(83.2% 0.166 149.6)",
+        "tonalRamp": [
+          "#061A0C",
+          "#0C3A1C",
+          "#125A2C",
+          "#18813F",
+          "#1EA851",
+          "#25D366",
+          "#3EE07C",
+          "#A8F2C4"
+        ]
+      },
+      "on-wa": {
+        "role": "secondary",
+        "displayName": "On WA",
+        "canonical": "oklch(17.9% 0.002 60)",
+        "tonalRamp": [
+          "#121110",
+          "#1A1817",
+          "#22201E",
+          "#2E2B28",
+          "#45413C",
+          "#6B6660",
+          "#A3A099",
+          "#EDEAE5"
+        ]
+      },
+      "ink-black": {
+        "role": "neutral",
+        "displayName": "Ink Black",
+        "canonical": "oklch(17.9% 0.002 60)",
+        "tonalRamp": [
+          "#121110",
+          "#1A1817",
+          "#22201E",
+          "#2E2B28",
+          "#45413C",
+          "#6B6660",
+          "#A3A099",
+          "#EDEAE5"
+        ]
+      },
+      "ink-raised": {
+        "role": "neutral",
+        "displayName": "Ink Raised",
+        "canonical": "oklch(21.8% 0.003 60)",
+        "tonalRamp": [
+          "#121110",
+          "#1A1817",
+          "#22201E",
+          "#2E2B28",
+          "#45413C",
+          "#6B6660",
+          "#A3A099",
+          "#EDEAE5"
+        ]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Text Primary",
+        "canonical": "oklch(93.1% 0.005 75)",
+        "tonalRamp": [
+          "#121110",
+          "#1A1817",
+          "#22201E",
+          "#2E2B28",
+          "#45413C",
+          "#6B6660",
+          "#A3A099",
+          "#EDEAE5"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Text Secondary",
+        "canonical": "oklch(67.2% 0.006 75)",
+        "tonalRamp": [
+          "#121110",
+          "#1A1817",
+          "#22201E",
+          "#2E2B28",
+          "#45413C",
+          "#6B6660",
+          "#A3A099",
+          "#EDEAE5"
+        ]
+      },
+      "ink-line": {
+        "role": "neutral",
+        "displayName": "Ink Line",
+        "canonical": "rgba(255, 255, 255, 0.09)"
+      },
+      "ink-line-strong": {
+        "role": "neutral",
+        "displayName": "Ink Line Strong",
+        "canonical": "rgba(255, 255, 255, 0.16)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only. One per page, balanced wrapping, ~24 characters per line maximum."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section openers. Never paired with a kicker."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "FAQ questions, archetype names, testimony attribution."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All prose. Measure held to 65-75ch inside the 720px inner container."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button labels and the wordmark."
+      },
+      "meta": {
+        "displayName": "Meta (mono)",
+        "purpose": "Metric keys, the single hero kicker, friction removers. Uppercase belongs to this role alone."
+      },
+      "metric": {
+        "displayName": "Metric (mono)",
+        "purpose": "Countable values only: plan lengths, counts, formats. Never prose."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift-low",
+        "value": "0 2px 4px rgba(0,0,0,0.25), 0 4px 8px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.08)",
+        "purpose": "Sticky header once the page has scrolled."
+      },
+      {
+        "name": "lift-med",
+        "value": "0 2px 4px rgba(0,0,0,0.35), 0 4px 12px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.12)",
+        "purpose": "Default for a surface that genuinely floats above another."
+      },
+      {
+        "name": "lift-high",
+        "value": "0 4px 6px rgba(0,0,0,0.5), 0 12px 24px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,255,255,0.15)",
+        "purpose": "The stat badge overlapping the hero media. The most-lifted element on the page."
+      },
+      {
+        "name": "signal-ring",
+        "value": "0 0 0 2px #121110, 0 0 0 5px #25D366",
+        "purpose": "Keyboard focus only. Two-tone so the ring reads against both the green fill and the page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration-fast",
+        "value": "125ms",
+        "purpose": "Pointer feedback on buttons and rungs."
+      },
+      {
+        "name": "duration-arrival",
+        "value": "900ms",
+        "purpose": "The hero's supporting column, delayed 320ms under the headline's tail."
+      },
+      {
+        "name": "duration-rung",
+        "value": "1000ms",
+        "purpose": "Each ladder rung, staggered 120ms apart, lifting 24-42px."
+      },
+      {
+        "name": "duration-headline",
+        "value": "1100ms",
+        "purpose": "Each climbing headline line; the second delayed 180ms."
+      },
+      {
+        "name": "ntl-ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Expo-out. Controls answering a click only — too abrupt for an entrance."
+      },
+      {
+        "name": "ease-arrival",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Quart-out with a long tail. Every entrance; what makes arrival feel weighted."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compare-stack",
+        "value": "640px"
+      },
+      {
+        "name": "prose",
+        "value": "720px"
+      },
+      {
+        "name": "hero-split",
+        "value": "900px"
+      },
+      {
+        "name": "container",
+        "value": "1080px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The next action. The only WhatsApp-green fill in the system.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\">Agendar consulta</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #25D366; color: #121110; font-family: Figtree, sans-serif; font-size: 0.8125rem; font-weight: 600; padding: 14px 28px; border: none; border-radius: 9999px; text-decoration: none; transition: background 125ms cubic-bezier(0.16,1,0.3,1), transform 125ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: #3EE07C; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px #121110, 0 0 0 5px #25D366; } .ds-btn-primary:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The alternative path. Hairline outline, no fill at rest, never coloured.",
+      "html": "<a href=\"#\" class=\"ds-btn-secondary\">Ver os planos</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; color: #EDEAE5; font-family: Figtree, sans-serif; font-size: 0.8125rem; font-weight: 600; padding: 14px 28px; border: 1px solid rgba(255,255,255,0.16); border-radius: 9999px; text-decoration: none; transition: background 125ms cubic-bezier(0.16,1,0.3,1), transform 125ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-secondary:hover { background: #1A1817; transform: translateY(-1px); } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 2px #121110, 0 0 0 5px #25D366; }"
+    },
+    {
+      "name": "Method Mark",
+      "kind": "custom",
+      "description": "ASCENSO names the method, not the practice. The last two letters carry the amber.",
+      "html": "<span class=\"ds-method-mark\">Método ASCEN<span class=\"ds-method-mark-tail\">SO</span></span>",
+      "css": ".ds-method-mark { font-family: Figtree, sans-serif; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #EDEAE5; } .ds-method-mark-tail { color: #F4A24C; }"
+    },
+    {
+      "name": "Rung (plan tier)",
+      "kind": "card",
+      "refersTo": "rung",
+      "description": "One step of the climb. The recommended rung is the only one that is both raised and green-filled.",
+      "html": "<article class=\"ds-rung ds-rung--rec\"><div class=\"ds-rung-head\"><span class=\"ds-key\">Nível 2</span><span class=\"ds-badge\">o mais escolhido</span></div><h3 class=\"ds-rung-name\">Rota</h3><div class=\"ds-rung-duration\">6 meses</div><p class=\"ds-rung-summary\">Onde o hábito se consolida e a composição corporal muda de fato.</p><div class=\"ds-rung-prices\"><div><div class=\"ds-key\">Online</div><div class=\"ds-instalment\">6× R$ 250</div><div class=\"ds-total\">total R$ 1.500</div></div></div><a href=\"#\" class=\"ds-btn-primary\">Quero o Rota</a></article>",
+      "css": ".ds-rung { background: #1A1817; padding: 24px 22px; display: flex; flex-direction: column; gap: 10px; border-radius: 12px; } .ds-rung-head { display: flex; align-items: center; gap: 8px; } .ds-key { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #A3A099; } .ds-badge { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #1A1207; background: #F4A24C; border-radius: 9999px; padding: 2px 10px; } .ds-rung-name { font-family: Figtree, sans-serif; font-size: 1.0625rem; font-weight: 600; color: #F4A24C; margin: 0; } .ds-rung-duration { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.8125rem; color: #A3A099; } .ds-rung-summary { font-family: Figtree, sans-serif; font-size: 1rem; line-height: 1.6; color: #A3A099; margin: 0; } .ds-rung-prices { padding-top: 14px; margin-top: auto; border-top: 1px solid rgba(255,255,255,0.09); } .ds-instalment { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1.25rem; font-weight: 500; color: #EDEAE5; } .ds-total { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.8125rem; color: #A3A099; margin-top: 4px; } .ds-rung .ds-btn-primary { width: 100%; margin-top: 6px; }"
+    },
+    {
+      "name": "Metric Grid",
+      "kind": "custom",
+      "refersTo": "metric-cell",
+      "description": "Instrument readout for countable facts. Seams are 1px gaps, not card gutters. No accent — the mono face and seams already mark these as measurement.",
+      "html": "<div class=\"ds-metric-grid\"><div class=\"ds-metric\"><div class=\"ds-key\">Presencial</div><div class=\"ds-metric-v\">Botafogo / Tijuca</div></div><div class=\"ds-metric\"><div class=\"ds-key\">Online</div><div class=\"ds-metric-v\">mundo todo</div></div></div>",
+      "css": ".ds-metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: rgba(255,255,255,0.09); border-radius: 12px; overflow: hidden; } .ds-metric { background: #1A1817; padding: 14px 16px; } .ds-metric-v { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1.0625rem; font-weight: 500; color: #EDEAE5; text-wrap: balance; margin-top: 6px; }"
+    },
+    {
+      "name": "Stat Badge",
+      "kind": "custom",
+      "description": "The signature floating element, overlapping the hero media. The only Lift High surface.",
+      "html": "<div class=\"ds-stat-badge\">Mais de <span>1.300</span> pacientes acompanhados.</div>",
+      "css": ".ds-stat-badge { background: #1A1817; color: #A3A099; font-family: Figtree, sans-serif; font-size: 1rem; line-height: 1.6; padding: 16px 20px; border-radius: 12px; max-width: 300px; box-shadow: 0 4px 6px rgba(0,0,0,0.5), 0 12px 24px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,255,255,0.15); } .ds-stat-badge span { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1.25rem; font-weight: 500; color: #F4A24C; }"
+    },
+    {
+      "name": "Divided List",
+      "kind": "custom",
+      "description": "Benefit rows. Hairline dividers, amber checkmark, no divider after the last row.",
+      "html": "<ul class=\"ds-list\"><li><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M13 4.5 6.5 11 3 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Revisão do plano a cada 30 dias</span></li><li><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M13 4.5 6.5 11 3 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Suporte no WhatsApp entre consultas</span></li></ul>",
+      "css": ".ds-list { list-style: none; margin: 0; padding: 0; } .ds-list li { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.09); } .ds-list li:last-child { border-bottom: none; } .ds-list svg { color: #F4A24C; flex-shrink: 0; margin-top: 4px; } .ds-list span { font-family: Figtree, sans-serif; font-size: 1rem; line-height: 1.6; color: #EDEAE5; }"
+    },
+    {
+      "name": "Method Pillar",
+      "kind": "custom",
+      "description": "One of the three pillars of the method. Amber index over a hairline top rule.",
+      "html": "<div class=\"ds-pillar\"><span class=\"ds-pillar-index\">02</span><h3>Cabeça no jogo</h3><p>A parte comportamental entra no plano: o que te trava, o que te motiva, e como manter consistência sem culpa.</p></div>",
+      "css": ".ds-pillar { padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.16); } .ds-pillar-index { display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; color: #F4A24C; margin-bottom: 10px; } .ds-pillar h3 { font-family: Figtree, sans-serif; font-size: 1.0625rem; font-weight: 600; color: #EDEAE5; margin: 0; } .ds-pillar p { font-family: Figtree, sans-serif; font-size: 1rem; line-height: 1.6; color: #A3A099; margin: 6px 0 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Subida",
+    "overview": "The product is a staged climb, so the page is built as one. The surface is near-black because that is the real viewing scene: a phone checked late at night or early before a run, by someone who has just decided they are tired of restarting. Authority comes from visible method, never from motivational volume — every claim should feel measured rather than promised.\n\nThe type works in two registers that never blur. A geometric sans carries argument and voice; a monospace carries measurement — plan lengths, instalments, totals, the things that are literally countable. Prose persuades, digits report. Two colors sit on that near-black, and their jobs never overlap: amber is the ascent (the method mark, the rung names, the recommended rung, affirmations), and WhatsApp green is the next action, used on nothing else. Because they encode different axes, two similar-luminance hues can coexist without competing.\n\nDepth is real and used deliberately. Surfaces lift off the page when they genuinely float above something else, and the shadow carries an offset with a soft blur so the lift reads as physical rather than as a glow. Corners are softened rather than sharp, and interactive elements answer the pointer — the interface should feel like equipment that responds, not a document that sits still.",
+    "keyCharacteristics": [
+      "Dark-only surface, tuned for late-night and pre-dawn phone reading",
+      "Two-register type: sans for argument, monospace for measurement",
+      "Two accents with disjoint jobs: amber for the ascent, WhatsApp green for the action",
+      "The plan ladder is a named climb (Avaliação → Base → Rota → Cume), not a price table",
+      "Deliberate lift: shadows with offset and blur where something truly floats"
+    ],
+    "rules": [
+      {
+        "name": "The Two Jobs Rule",
+        "section": "colors",
+        "body": "Amber is the climb; green is the click. An amber button and a green heading are both system failures. Because the two hues sit at nearly the same luminance, keeping their jobs disjoint is the only thing preventing them from reading as interchangeable decoration."
+      },
+      {
+        "name": "The One Signal Rule",
+        "section": "colors",
+        "body": "Each accent carries at most two roles per viewport. A repeated element inside one set counts as a single role — a column of five checkmarks is one signal, not five — but two different sets of the same colour competing in one viewport is one too many."
+      },
+      {
+        "name": "The Warm-Shifted Black Rule",
+        "section": "colors",
+        "body": "Neutrals carry a faint warm cast (#121110, #1A1817, #A3A099), never a pure or blue-shifted gray. The accents have to look native to the surface they sit on."
+      },
+      {
+        "name": "The Never-Gray-On-Accent Rule",
+        "section": "colors",
+        "body": "Text on amber is always On Amber (#1A1207); text on WhatsApp green is always On WA (#121110). Gray on either fill is the contrast failure this palette makes easiest, so it is banned outright."
+      },
+      {
+        "name": "The Two-Register Rule",
+        "section": "typography",
+        "body": "Sans argues, mono measures. A monospace string that is not a number, a duration, a count, or a format label is in the wrong typeface. Prose never enters mono, and a metric value never leaves it."
+      },
+      {
+        "name": "The One Kicker Rule",
+        "section": "typography",
+        "body": "Exactly one uppercase mono kicker exists on the page, above the hero headline. This governs section eyebrows only: uppercase mono is also correct for keys inside a measurement structure (metric keys, rung durations, table headers, the recommended badge). A friction remover is prose and belongs in sans supporting text."
+      },
+      {
+        "name": "The Earned Lift Rule",
+        "section": "elevation",
+        "body": "A shadow requires something behind it to float above. Three elements qualify; a fourth candidate is answered with tone or a hairline instead."
+      },
+      {
+        "name": "The Inset Hairline Rule",
+        "section": "elevation",
+        "body": "Every lifted surface carries inset 0 0 0 1px rgba(255,255,255,0.08–0.15). A dark raised plane without it reads as a cut-out."
+      },
+      {
+        "name": "The Hairline-Or-Nothing Rule",
+        "section": "shapes",
+        "body": "Borders are 1px or absent. A colored left border above 1px on any card, row, or callout is not part of this system."
+      },
+      {
+        "name": "The Verified Motion Rule",
+        "section": "elevation",
+        "body": "Motion ships only when its playback has been confirmed. A scroll-driven ladder climb and a scroll-driven header lift were both built and removed for failing this; animation-timeline did not drive reliably. Prefer a technique that is confirmed over one that is elegant."
+      },
+      {
+        "name": "The Declarative Motion Rule",
+        "section": "elevation",
+        "body": "Motion is CSS, guarded by prefers-reduced-motion. No scroll listeners, no observers, no motion library."
+      },
+      {
+        "name": "The Two Easings Rule",
+        "section": "elevation",
+        "body": "--ntl-ease (expo-out) is for controls answering a click. --ease-arrival (quart-out, long tail) is for entrances. Using the control easing on an entrance is the most common way to make a page feel cheap."
+      },
+      {
+        "name": "The Composed Stagger Rule",
+        "section": "elevation",
+        "body": "In a sequence, hold travel distance nearly constant and let the delays space the arrivals. Escalating distance sharply reads as a gimmick; near-constant travel with widening arrivals reads as composition."
+      },
+      {
+        "name": "The Readable Failure Rule",
+        "section": "elevation",
+        "body": "No element may depend on script to become visible. The ladder animation is declared only by a class the observer adds, so with script off nothing is declared and the rungs sit fully visible; when the class exists, the observer firing has already proved the document is visible and animating, so those keyframes may safely fade. What is banned is a default hidden state something must actively undo. @media print neutralises every entrance, since print never animates."
+      },
+      {
+        "name": "The Prose Bound Rule",
+        "section": "layout",
+        "body": "Any run of continuous prose and every section heading is capped at the 720px measure. `.prose-bound > *` caps children only — applied to a leaf element it silently matches nothing, which is how three headings ended up rendering at the full 1032px container."
+      },
+      {
+        "name": "The Three Intervals Rule",
+        "section": "layout",
+        "body": "Vertical rhythm is tight (88/68) to couple, section (128/96) to separate within an act, and act (168/124) to open a new act. Eleven identical boundaries read as eleven equal claims. An act is marked by its opening only; padding both sides flattens the rhythm back to one interval."
+      },
+      {
+        "name": "The Sold Fold Rule",
+        "section": "layout",
+        "body": "On a Persuade surface the first screen must contain the promise and the action. Decorative media never precedes the headline on a phone, and the primary CTA is measured, not assumed, to sit inside the first viewport at 375x812."
+      },
+      {
+        "name": "The Shared Baseline Rule",
+        "section": "layout",
+        "body": "In a grid built to be compared, equivalent bands must share baselines. The ladder uses grid-template-rows: subgrid; bottom-anchoring with margin-top: auto spread the price band across 151px and left a 162px hole in the first rung."
+      },
+      {
+        "name": "The No-Hidden-Value Rule",
+        "section": "layout",
+        "body": "No table may hide its values behind a horizontal scroll on the primary device. Below 640px the comparison reflows to stacked rows with each value labelled inline; at 375 the 480px minimum had pushed the entire winning column off-screen."
+      }
+    ],
+    "dos": [
+      "Do keep amber on the climb and green on the click; never swap them (The Two Jobs Rule).",
+      "Do limit each accent to two roles per viewport, counting a repeated set as one role (The One Signal Rule).",
+      "Do keep monospace to numbers, durations, counts, and format labels; prose stays in sans (The Two-Register Rule).",
+      "Do cap continuous prose at the 720px measure even when the viewport is wider (The Prose Bound Rule).",
+      "Do give every lifted surface an inset white hairline at 8–15% so it does not read as a cut-out (The Inset Hairline Rule).",
+      "Do separate with tone (#1A1817 on #121110) or a 1px hairline before reaching for a shadow.",
+      "Do tint quiet text from the surface hue — #A3A099 is warm-shifted, not neutral gray.",
+      "Do give the page one authored sequence (the headline climb) and keep every other transition quiet.",
+      "Do use explicit grid column counts, never auto-fit, when the cell count is fixed — auto-fit leaves a lit empty bay at intermediate widths."
+    ],
+    "donts": [
+      "Don't put gray or white text on either accent fill; amber takes #1A1207 and green takes #121110 (The Never-Gray-On-Accent Rule).",
+      "Don't fill a button with amber or colour a heading with WhatsApp green (The Two Jobs Rule).",
+      "Don't add an uppercase kicker above sections. Exactly one exists, above the hero headline (The One Kicker Rule).",
+      "Don't build a page section as a row of same-size cards each holding an icon, a heading, and a sentence. Vary the composition or use a divided list.",
+      "Don't nest a raised surface inside another raised surface.",
+      "Don't use a border heavier than 1px, and never a colored left border on a card or callout (The Hairline-Or-Nothing Rule).",
+      "Don't use a zero-offset colored glow as depth; shadows carry offset and blur, and the only ring is keyboard focus.",
+      "Don't introduce a third accent hue. Two exist and both budgets are already spent.",
+      "Don't use the control easing (--ntl-ease) on an entrance, and don't let an element depend on script to become visible.",
+      "Don't let decorative media precede the headline on a phone, and don't apply .prose-bound to a leaf element expecting it to cap that element."
+    ]
+  }
+}

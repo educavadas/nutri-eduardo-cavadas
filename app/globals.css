@@ -1,0 +1,1044 @@
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+/* Pre-built from app/theme.ts — see providers.tsx. Order matters: reset, then
+   component styles, then theme token overrides. */
+@import './theme-built/theme.css';
+
+/*
+ * "The Night Training Log" — see DESIGN.md.
+ * Token primitives live in app/theme.ts (Astryx defineTheme). This file carries
+ * the layout grammar and the components Astryx has no primitive for: the metric
+ * grid, the CTA pill, the stat badge, the hero split.
+ */
+
+:root {
+  /* WhatsApp brand green: reserved for the next action, used nowhere else. */
+  --wa: #25d366;
+  --wa-lit: #3ee07c;
+  --on-wa: #121110;
+
+  --ntl-lift-low: 0 2px 4px rgba(0, 0, 0, 0.25), 0 4px 8px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --ntl-lift-high: 0 4px 6px rgba(0, 0, 0, 0.5), 0 12px 24px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  /* Two-tone so the ring reads against both the green fill and the page. */
+  --ntl-signal-ring: 0 0 0 2px #121110, 0 0 0 5px var(--wa);
+
+  /*
+   * Two easings, two jobs.
+   *
+   * `--ntl-ease` is expo-out: almost all the distance is covered in the first
+   * third. Right for a control answering a click, wrong for an entrance, where
+   * it reads as a snap.
+   *
+   * `--ease-arrival` is a quart-out with a long tail: the element keeps easing
+   * well past the halfway point, which is what makes an arrival feel weighted
+   * rather than quick.
+   */
+  --ntl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-arrival: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * `overflow-x: clip` rather than `hidden`: hidden makes body a scroll container,
+ * which silently kills `position: sticky` on the header — and the header holds
+ * the only persistent CTA on a page several viewports tall.
+ */
+html,
+body {
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--color-background-body);
+}
+
+/* ---------- Layout grammar ---------- */
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/*
+ * The Prose Bound Rule: cap the measure without moving the container's edge.
+ * Capping the container itself would centre a narrow column and give the page
+ * two different left edges.
+ */
+.prose-bound > * {
+  max-width: 720px;
+}
+
+/*
+ * `.prose-bound` on a leaf element matches nothing, since the rule caps
+ * children — three section headings were rendering at the full 1032px
+ * container while their siblings held 720px, so the wrap point of a section
+ * opener varied for no perceivable reason.
+ */
+.prose-bound:empty,
+h1.prose-bound,
+h2.prose-bound,
+h3.prose-bound,
+p.prose-bound {
+  max-width: 720px;
+}
+
+/*
+ * Astryx's type scale is tuned for app density; DESIGN.md commits this Persuade
+ * surface to a larger display and headline step with negative tracking.
+ */
+main h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+main h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+main h3 {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+/*
+ * Three intervals, not one. Eleven identical section boundaries read as eleven
+ * equal claims and give the reader no map of where the argument ends and the
+ * offer begins.
+ *
+ *   --tight  couples a section to the one above it (same claim, second breath)
+ *   default  separates sections inside one act
+ *   --act    opens a new act; the largest interval on the page
+ */
+.section-pad {
+  padding-block: 64px;
+}
+
+.section-pad--tight {
+  padding-block-start: 24px;
+}
+
+/* Start only: an act is marked by its opening. Padding both sides would also
+   push the next section away, flattening the rhythm back to one interval. */
+.section-pad--act {
+  padding-block-start: 104px;
+}
+
+@media (max-width: 640px) {
+  .section-pad {
+    padding-block: 48px;
+  }
+
+  .section-pad--tight {
+    padding-block-start: 20px;
+  }
+
+  .section-pad--act {
+    padding-block-start: 76px;
+  }
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+/* ---------- Hero split ---------- */
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+/* Wide only: put the media back on the left without touching the DOM order. */
+@media (min-width: 901px) {
+  .hero-media {
+    order: -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.hero-media {
+  position: relative;
+}
+
+.hero-image-placeholder {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-container);
+  background: var(--color-background-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+/*
+ * Stacked, the 4/5 portrait ratio is tuned for a half-width column and becomes
+ * a full-width slab — at 899px it measured 819x1024, taller than the viewport,
+ * with nothing else in the first screen. Capped so the argument and the action
+ * clear the fold on a phone.
+ */
+@media (max-width: 900px) {
+  .hero-image-placeholder {
+    aspect-ratio: 16 / 11;
+    max-height: 42svh;
+  }
+}
+
+/* The signature floating element — the only Lift High surface. */
+.stat-badge {
+  position: absolute;
+  inset-inline-start: 20px;
+  inset-block-end: 20px;
+  max-width: 300px;
+  background: var(--color-background-surface);
+  border-radius: var(--radius-container);
+  padding: 16px 20px;
+  box-shadow: var(--ntl-lift-high);
+}
+
+/* ---------- Kicker (The One Kicker Rule: exactly one, above the hero) ---------- */
+
+.kicker {
+  font-family: var(--font-family-code);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* ---------- Metric grid: seams, not gutters ---------- */
+
+/*
+ * Explicit column counts, never auto-fit: with three cells, auto-fit resolves
+ * to two tracks whenever the column is 321–481px wide, leaving a fourth bay
+ * empty and painting the grid's own hairline background — a lit empty cell
+ * that reads as a fault on what is meant to be an instrument panel.
+ */
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--color-border);
+  border-radius: var(--radius-container);
+  overflow: clip;
+}
+
+@media (min-width: 901px) {
+  .metric-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.metric {
+  background: var(--color-background-surface);
+  padding: 14px 16px;
+}
+
+.metric-key {
+  font-family: var(--font-family-code);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+/*
+ * The One Signal Rule: metric values stay in Text Primary. The mono typeface
+ * and the grid seams already mark them as measurement; spending the accent here
+ * would put five lime elements in the hero viewport.
+ */
+.metric-value {
+  font-family: var(--font-family-code);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.metric-figure {
+  font-family: var(--font-family-code);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+/* ---------- CTA pills ---------- */
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* A flex parent would otherwise stretch the pill into a full-width slab. */
+  align-self: flex-start;
+  gap: 8px;
+  border-radius: var(--radius-full);
+  padding: 14px 28px;
+  line-height: 1.45;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background var(--duration-fast) var(--ntl-ease),
+    transform var(--duration-fast) var(--ntl-ease);
+}
+
+/* The label lives in an Astryx Text span, so the button type has to be set there. */
+.cta .astryx-text {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+}
+
+.cta:active {
+  transform: translateY(0);
+}
+
+.cta:focus-visible {
+  outline: none;
+  box-shadow: var(--ntl-signal-ring);
+}
+
+.cta--primary {
+  background: var(--wa);
+}
+
+.cta--primary:hover {
+  background: var(--wa-lit);
+}
+
+/* Dark ink on the green: white would sit at 2:1 and fail the contrast floor. */
+.cta--primary,
+.cta--primary .astryx-text,
+.cta--primary .astryx-icon {
+  color: var(--on-wa) !important;
+}
+
+.cta--secondary {
+  background: transparent;
+  border: 1px solid var(--color-border-emphasized);
+  color: var(--color-text-primary);
+}
+
+/*
+ * Astryx wraps Link children in a Text span that resolves to the accent colour,
+ * so without this the secondary CTA renders lime and competes with the primary.
+ */
+.cta--secondary .astryx-text,
+.cta--secondary .astryx-icon {
+  color: var(--color-text-primary) !important;
+}
+
+.cta--secondary:hover {
+  background: var(--color-background-surface);
+}
+
+/* 12px block padding puts this at 44px — the only sub-44 target on the page. */
+.cta--sm {
+  padding: 12px 20px;
+}
+
+/*
+ * At narrow widths the real Portuguese labels are wider than the viewport, so
+ * the pills go full-width and stop refusing to wrap. Bigger tap target too.
+ */
+@media (max-width: 480px) {
+  .cta {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .cta--block {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  /* Narrower inline padding on small screens, but never shorter than 44px. */
+  .cta--sm {
+    padding: 12px 16px;
+  }
+}
+
+/* The Night Training Log: the header CTA shortens, it never becomes a menu. */
+.cta-label-long {
+  display: inline;
+}
+
+.cta-label-short {
+  display: none;
+}
+
+@media (max-width: 400px) {
+  .cta-label-long {
+    display: none;
+  }
+
+  .cta-label-short {
+    display: inline;
+  }
+}
+
+/* ---------- Sticky header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-background-body);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ---------- Divided lists ---------- */
+
+.divided-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.divided-list > li {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.divided-list > li:last-child {
+  border-bottom: none;
+}
+
+.two-col-list {
+  columns: 2;
+  column-gap: 40px;
+}
+
+.two-col-list > li {
+  break-inside: avoid;
+}
+
+@media (max-width: 720px) {
+  .two-col-list {
+    columns: 1;
+  }
+}
+
+/* ---------- Step rail ---------- */
+
+.step-index {
+  font-family: var(--font-family-code);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  flex-shrink: 0;
+  padding-top: 4px;
+  min-width: 2ch;
+}
+
+/* ---------- Testimony ---------- */
+
+.testimony {
+  background: var(--color-background-surface);
+  border-radius: var(--radius-container);
+  padding: 24px;
+  margin: 0;
+}
+
+/* Astryx Text is inline by default; the quote has to be a block so the
+   attribution sits under it rather than running into the last line. */
+.testimony-quote {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.testimony-attribution {
+  display: block;
+  font-family: var(--font-family-code);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  font-style: normal;
+}
+
+/* Testimony column: staggered, so three quotes never read as a card row. */
+.testimony-stack {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .testimony-stack {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+
+  .testimony-stack > :nth-child(2) {
+    margin-top: 24px;
+  }
+
+  .testimony-stack > :nth-child(3) {
+    margin-top: 48px;
+  }
+}
+
+/* ---------- Archetype rows ---------- */
+
+.archetype-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 32px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.archetype-row:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 720px) {
+  .archetype-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* ---------- Wordmark and method mark ---------- */
+
+/* The brand is the practitioner's name; ASCENSO names the method. */
+.wordmark {
+  font-family: var(--font-family-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  /* Shrinks and truncates rather than touching the CTA, which sat at a 0px
+     gutter on a 320px screen with the name wrapping to two lines. */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-header .container {
+  gap: 16px;
+}
+
+.method-mark {
+  font-family: var(--font-family-heading);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.method-mark-tail {
+  color: var(--color-accent);
+}
+
+/* ---------- Method pillars ---------- */
+
+.pillars {
+  display: grid;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+@media (min-width: 900px) {
+  .pillars {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+}
+
+.pillar {
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border-emphasized);
+}
+
+.pillar-index {
+  display: block;
+  font-family: var(--font-family-code);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+
+.pillar p {
+  margin: 6px 0 0;
+}
+
+/*
+ * The offer band carries its own rhythm internally. `.section-pad` sits on
+ * Astryx's outer div while `variant="muted"` paints the inner one, so padding
+ * on the outer element leaves the painted band crushed 16px around its content
+ * while the page gutter outside it is four times larger. Putting the space
+ * inside the paint makes the band read as the page's heaviest region, which is
+ * what the commercial core should be.
+ */
+.offer-band > * {
+  padding-block: 88px;
+}
+
+@media (max-width: 640px) {
+  .offer-band > * {
+    padding-block: 64px;
+  }
+}
+
+/* ---------- The ascent (plan ladder) ---------- */
+
+/*
+ * The ascent: four rungs. Seams rather than gutters, same instrument-panel
+ * grammar as the metric grid, so the ladder reads as one object.
+ */
+.rungs {
+  display: grid;
+  gap: 1px;
+  background: var(--color-border);
+  border-radius: var(--radius-container);
+  /*
+   * `clip`, never `hidden`: hidden makes this a scroll container, which becomes
+   * the scrollport that each rung's view() timeline resolves against — so the
+   * rungs measure their entry into this grid, where they are always fully
+   * visible, and the climb never runs. `clip` still honours the radius.
+   */
+  overflow: clip;
+  margin-top: 40px;
+}
+
+.rung {
+  background: var(--color-background-body);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 900px) {
+  .rungs {
+    grid-template-columns: repeat(4, 1fr);
+    align-items: stretch;
+    /* head · name · duration · summary · prices · includes · cta */
+    grid-template-rows: auto auto auto auto 1fr auto auto;
+  }
+
+  /*
+   * Subgrid so all four rungs share row baselines. Bottom-anchoring the price
+   * block with `margin-top: auto` left the price band spread across 151px —
+   * a grid built to be compared that could not be scanned on a line, with a
+   * 162px hole inside the first rung. Declared after the base rule so the grid
+   * display wins over the stacked flex fallback.
+   */
+  @supports (grid-template-rows: subgrid) {
+    .rung {
+      display: grid;
+      grid-row: span 7;
+      grid-template-rows: subgrid;
+    }
+
+    .rung .rung-prices {
+      margin-top: 0;
+    }
+  }
+}
+
+.rung--recommended {
+  background: var(--color-background-surface);
+}
+
+.rung-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 22px;
+}
+
+/* Amber names the rung: the ascent is the brand's own axis. */
+.rung-name {
+  color: var(--color-accent) !important;
+}
+
+.rung-duration {
+  font-family: var(--font-family-code);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.rung-summary {
+  margin: 0;
+}
+
+.rung-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 14px;
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.rung-includes {
+  list-style: none;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rung-includes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.rung-includes svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Inside a rung the CTA fills the column; it is that column's own action. */
+.rung .cta {
+  align-self: stretch;
+  width: 100%;
+  margin-top: 6px;
+  white-space: normal;
+}
+
+.plan-badge {
+  font-family: var(--font-family-code);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-radius: var(--radius-full);
+  padding: 2px 10px;
+}
+
+.plan-instalment {
+  font-family: var(--font-family-code);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.plan-total {
+  font-family: var(--font-family-code);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.plan-footer {
+  margin-top: 40px;
+}
+
+/* ---------- Comparison table ---------- */
+
+.compare-wrap {
+  overflow-x: auto;
+}
+
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 480px;
+}
+
+
+.compare th,
+.compare td {
+  text-align: start;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.compare thead th {
+  font-family: var(--font-family-code);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.compare tbody tr:last-child td,
+.compare tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.compare td:not(:first-child),
+.compare th:not(:first-child) {
+  text-align: center;
+  width: 22%;
+}
+
+.compare-yes {
+  color: var(--color-accent);
+  font-family: var(--font-family-code);
+  font-size: 0.8125rem;
+}
+
+.compare-no {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-code);
+  font-size: 0.8125rem;
+}
+
+/*
+ * Below 640 the 480px minimum pushed the entire "Plano" column off-screen —
+ * at 375 the wrapper is 295px, so every value sat 79px past the right edge
+ * behind an unhinted horizontal scroll. The section whose whole job is to make
+ * the avulsa look inadequate was delivering three neutral labels.
+ *
+ * Reflowed to stacked rows: each feature becomes a block with its two values
+ * labelled underneath. Same table semantics, no scroll, nothing hidden.
+ */
+@media (max-width: 640px) {
+  .compare {
+    min-width: 0;
+  }
+
+  .compare thead {
+    display: none;
+  }
+
+  .compare tr {
+    display: block;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .compare tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .compare th,
+  .compare td {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: none;
+    text-align: start;
+  }
+
+  .compare td:not(:first-child),
+  .compare th:not(:first-child) {
+    text-align: start;
+    width: auto;
+  }
+
+  /* The feature leads; each value sits on its own line, label left, answer right. */
+  .compare th[scope='row'] {
+    margin-bottom: 8px;
+  }
+
+  .compare td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 3px;
+  }
+
+  .compare td::before {
+    content: attr(data-label);
+    font-family: var(--font-family-code);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+}
+
+/* =========================================================================
+   Motion
+   -------------------------------------------------------------------------
+   Thesis: the focal moment is the ladder climbing (see .rungs below). The
+   hero gets a quiet arrival, controls acknowledge the pointer, and nothing
+   else on the page is choreographed — a reveal on every section would be
+   grammar nobody chose.
+
+   Everything sits inside prefers-reduced-motion: no-preference, and the
+   scroll-driven work sits inside @supports, so an unsupporting browser
+   simply shows the content.
+   ========================================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* --- Hero arrival: the argument, not the media ------------------------ */
+
+  /* Enters under the headline's tail rather than waiting for it to finish. */
+  .hero-rise {
+    animation: hero-rise 900ms var(--ease-arrival) 320ms both;
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* --- Focal moment: the headline climbs ------------------------------- */
+
+  /*
+   * "No seu ritmo, / até o topo." arrives one line at a time, the second line
+   * rising from further down and landing later — the ascent, performed by the
+   * sentence that names it.
+   *
+   * Time-driven and above the fold on purpose. A scroll-driven version on the
+   * plan ladder was built first and abandoned: it depends on
+   * animation-timeline, which failed to drive in testing, and a focal moment
+   * that may or may not run is not a focal moment. This plays on load, where
+   * it is guaranteed to be seen.
+   */
+  .headline-line {
+    display: block;
+    animation: line-climb 1100ms var(--ease-arrival) both;
+  }
+
+  .headline-line:nth-child(1) {
+    --line-lift: 26px;
+  }
+
+  .headline-line:nth-child(2) {
+    --line-lift: 38px;
+    animation-delay: 180ms;
+  }
+
+  @keyframes line-climb {
+    from {
+      opacity: 0;
+      transform: translateY(var(--line-lift, 26px));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+
+  /* --- The ladder climbs ------------------------------------------------ */
+
+  /*
+   * Same gesture as the headline, at the page's other decisive moment. The
+   * class is added by RungReveal when the ladder first enters view, so the
+   * sequence plays where it can be seen instead of scrolling past unwatched.
+   *
+   * Each rung starts from a deeper offset and lands later than the one below
+   * it: the reveal traces the climb rather than cascading generically.
+   *
+   * Transform only — the Readable Failure Rule. These cards carry the prices.
+   */
+  .rungs.is-climbing .rung {
+    animation: rung-climb 1000ms var(--ease-arrival) both;
+  }
+
+  /*
+   * Travel stays close between rungs and the stagger does the work. Escalating
+   * the distance sharply reads as a gimmick; holding it near-constant while the
+   * arrivals space out is what makes a sequence feel composed.
+   */
+  .rungs.is-climbing .rung:nth-child(1) {
+    --rung-lift: 24px;
+    animation-delay: 0ms;
+  }
+
+  .rungs.is-climbing .rung:nth-child(2) {
+    --rung-lift: 30px;
+    animation-delay: 120ms;
+  }
+
+  .rungs.is-climbing .rung:nth-child(3) {
+    --rung-lift: 36px;
+    animation-delay: 240ms;
+  }
+
+  .rungs.is-climbing .rung:nth-child(4) {
+    --rung-lift: 42px;
+    animation-delay: 360ms;
+  }
+
+  @keyframes rung-climb {
+    from {
+      opacity: 0;
+      transform: translateY(var(--rung-lift, 30px));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/*
+ * The header's scrolled state was specified as a scroll-driven lift and is not
+ * implemented: animation-timeline did not drive reliably in testing, and a
+ * JavaScript fallback could not be verified in this environment either. The
+ * hairline below the bar already separates it from the content, so the page
+ * ships without it rather than with motion nobody confirmed. See DESIGN.md.
+ */
+
+/*
+ * Print never runs animations, so `animation-fill-mode: both` would freeze
+ * every entrance at its `from` state and print a page with an invisible
+ * headline and blank price cards. Neutralised explicitly.
+ */
+@media print {
+  .headline-line,
+  .hero-rise,
+  .rungs .rung {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* --- Feedback: a rung is a choice, so it answers the pointer ----------- */
+
+@media (hover: hover) {
+  .rung {
+    transition: background var(--duration-fast) var(--ntl-ease);
+  }
+
+  .rung:hover {
+    background: var(--color-background-surface);
+  }
+
+  /* The recommended rung is already raised; lift it one step further. */
+  .rung--recommended:hover {
+    background: #211f1d;
+  }
+}
