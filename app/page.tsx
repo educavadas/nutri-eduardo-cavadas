@@ -10,6 +10,13 @@ import {RungReveal} from './RungReveal';
 
 const NUTRITIONIST = 'Eduardo Cavadas';
 const METHOD = 'ASCENSO';
+const INSTAGRAM = 'dudussoares';
+/**
+ * Second contact path, for when wa.me cannot open — a desktop visitor without
+ * WhatsApp Web currently has nowhere else to go.
+ * TODO: replace with the real address to turn this into a mailto link.
+ */
+const EMAIL: string | null = null;
 
 /** The last two letters carry the accent — the method's own signature. */
 function MethodMark() {
@@ -664,22 +671,45 @@ export default function Home() {
           without a contentinfo region. */}
       <footer>
         <Section variant="transparent" padding={0}>
-          <HStack
-            className="container"
-            justify="between"
-            vAlign="center"
-            wrap="wrap"
-            gap={3}
-            paddingBlock={5}
+          <div
+            className="container footer-grid"
             style={{borderTop: '1px solid var(--color-border)'}}
           >
-            <Text type="supporting" color="secondary">
-              © {new Date().getFullYear()} Nutricionista {NUTRITIONIST}
-            </Text>
-            <Text type="supporting" color="secondary">
-              [CRN 0000] · Botafogo e Tijuca · Rio de Janeiro
-            </Text>
-          </HStack>
+            <VStack gap={1} vAlign="start">
+              <Text type="supporting" color="secondary">
+                © {new Date().getFullYear()} Nutricionista {NUTRITIONIST}
+              </Text>
+              <Text type="supporting" color="secondary">
+                [CRN 0000] · Botafogo e Tijuca · Rio de Janeiro
+              </Text>
+            </VStack>
+
+            {/*
+              Deliberately quiet and deliberately not green: the page has one
+              action, and a second saturated control here would compete with it.
+              These exist so someone who wants to check the practitioner out, or
+              who cannot open WhatsApp at all, still has somewhere to go.
+            */}
+            <nav aria-label="Contato" className="footer-contact">
+              <Link
+                href={`https://instagram.com/${INSTAGRAM}`}
+                isExternalLink
+                isStandalone
+                className="footer-link"
+              >
+                @{INSTAGRAM}
+              </Link>
+              {EMAIL ? (
+                <Link href={`mailto:${EMAIL}`} isStandalone className="footer-link">
+                  {EMAIL}
+                </Link>
+              ) : (
+                <Text type="supporting" color="secondary">
+                  [inserir e-mail de contato]
+                </Text>
+              )}
+            </nav>
+          </div>
         </Section>
       </footer>
     </>

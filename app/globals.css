@@ -422,6 +422,64 @@ main h3 {
   border-bottom: 1px solid var(--color-border);
 }
 
+/* ---------- Footer ---------- */
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 32px;
+}
+
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* Negative inline margin keeps the visual gap while the padded hit areas
+     below overlap into it, so the targets grow without the text spreading. */
+  gap: 8px;
+  margin-inline: -10px;
+}
+
+/*
+ * Neutral, never accented. Amber names the ascent and green is the one action;
+ * a contact link is neither, so it stays in the quiet text colour and earns
+ * emphasis only on hover.
+ */
+.footer-link,
+.footer-link .astryx-text,
+.footer-link .astryx-icon {
+  color: var(--color-text-secondary) !important;
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+/* A small mark still needs a usable target: 12px block padding takes the
+   hit area to 44px without changing how large the text looks. */
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 10px;
+}
+
+.footer-contact > .astryx-text {
+  padding-inline: 10px;
+}
+
+.footer-link:hover,
+.footer-link:hover .astryx-text,
+.footer-link:hover .astryx-icon {
+  color: var(--color-text-primary) !important;
+}
+
+.footer-link:focus-visible {
+  outline: none;
+  box-shadow: var(--ntl-signal-ring);
+  border-radius: var(--radius-inner);
+}
+
 /* ---------- Divided lists ---------- */
 
 .divided-list {
